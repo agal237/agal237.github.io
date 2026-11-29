@@ -293,17 +293,19 @@ const SZ = ["M","L","XL","XXL","XXXL"], U = ["Unique"];
 const PRODUCTS = [
   {id:1, name:"Veste Daim Camel", cat:"Vestes", price:40000, sizes:SZ, imgs:["veste-daim-camel"], tag:"Tendance"},
   {id:2, name:"Bomber Daim Chocolat", cat:"Vestes", price:45000, sizes:SZ, imgs:["bomber-daim-chocolat"], tag:"Nouveau"},
-  {id:3, name:"Blouson Zippé Twill", cat:"Vestes", price:22000, sizes:SZ, variants:[
-      {color:"Marron", hex:"#7a6450", imgs:["blouson-twill-marron-2","blouson-twill-marron-1"]},
-      {color:"Gris", hex:"#55575a", imgs:["blouson-twill-gris"]}]},
+  {id:3, name:"Blouson Zippé Twill", cat:"Vestes", price:25000, sizes:["Standard"], variants:[
+      {color:"Gris", hex:"#55575a", imgs:["blouson-twill-gris-hd","blouson-twill-gris-porte-hd"]},
+      {color:"Marron", hex:"#7a6450", imgs:["blouson-twill-marron-2","blouson-twill-marron-1"]}]},
   {id:14,name:"Bomber Suédine Taupe à Boucles", cat:"Vestes", price:40000, sizes:SZ, imgs:["bomber-taupe-boucles"], tag:"Nouveau"},
   {id:15,name:"Gilet à Capuche Sans Manches", cat:"Vestes", price:null, sizes:SZ, tag:"Nouveau", variants:[
       {color:"Noir", hex:"#1f1f1f", imgs:["gilet-capuche-noir"]},
       {color:"Gris chiné", hex:"#a9abad", imgs:["gilet-capuche-gris"]}]},
   {id:4, name:"Veste Laine Anthracite", cat:"Vestes", price:40000, sizes:SZ, imgs:["veste-laine-anthracite"]},
   {id:5, name:"Veste Laine Gris Clair", cat:"Vestes", price:35000, sizes:SZ, imgs:["veste-laine-gris-clair"]},
-  {id:6, name:"Chemise à Carreaux Bleue", cat:"Chemises", price:18000, sizes:SZ, imgs:["chemise-carreaux","chemise-carreaux-2"]},
-  {id:7, name:"Chemise Noire à Poches", cat:"Chemises", price:18000, sizes:SZ, imgs:["chemise-noire"]},
+  {id:6, name:"Chemise à Carreaux Bleue", cat:"Chemises", price:20000, sizes:["L","XL"], imgs:["chemise-carreaux-bleue-hd","chemise-carreaux-bleue-portee-hd"]},
+  {id:7, name:"Chemise à Poches Rabat", cat:"Chemises", price:18000, sizes:["XL"], variants:[
+      {color:"Noir", hex:"#2a2a2c", imgs:["chemise-poches-noire-hd"]},
+      {color:"Marron", hex:"#5a4232", imgs:["chemise-poches-noire-hd"]}]},
   {id:130,name:"Chemise Oxford Bicolore Moutarde & Blanc", cat:"Chemises", price:15000, sizes:["L"], tag:"Nouveau", imgs:["c-chemise-bicolore-moutarde"]},
   {id:131,name:"Chemise Oxford Bleu Ciel", cat:"Chemises", price:12000, sizes:["XL"], tag:"Nouveau", imgs:["c-chemise-oxford-bleuciel"]},
   {id:132,name:"Chemise Oxford Vert Sapin", cat:"Chemises", price:12000, sizes:["XL"], tag:"Nouveau", imgs:["c-chemise-oxford-verte"]},
@@ -317,12 +319,24 @@ const PRODUCTS = [
   {id:153,name:"Chemise Blanche à Bande Tricolore", cat:"Chemises", price:null, sizes:SZ, tag:"Nouveau", imgs:["chemise-blanche-bande"]},
   {id:154,name:"Chemise Noire Popeline", cat:"Chemises", price:null, sizes:SZ, tag:"Nouveau", imgs:["chemise-noire-popeline"]},
   {id:155,name:"Chemisette à Bandes Blanc & Vert d'eau", cat:"Chemises", price:null, sizes:SZ, tag:"Nouveau", imgs:["chemisette-bandes-vert"]},
-  {id:8, name:"Polo Noir Texturé", cat:"Polos & T-shirts", price:12000, sizes:SZ, imgs:["polo-noir-2","polo-noir-1"], tag:"Best-seller"},
-  {id:9, name:"Polo Blanc Col Mao", cat:"Polos & T-shirts", price:7000, sizes:SZ, imgs:["polo-blanc-mao"]},
-  {id:10,name:"T-shirt Noir Col V Boutonné", cat:"Polos & T-shirts", price:6000, sizes:SZ, imgs:["tshirt-noir-col-v"]},
-  {id:11,name:"T-shirt Gris Col Tunisien", cat:"Polos & T-shirts", price:8000, sizes:SZ, imgs:["tshirt-gris-tunisien"]},
-  {id:12,name:"T-shirt Noir Imprimé", cat:"Polos & T-shirts", price:6000, sizes:SZ, imgs:["tshirt-noir-imprime"]},
+  {id:8, name:"Polo Noir Texturé", cat:"Polos & T-shirts", price:12000, sizes:["L"], imgs:["polo-noir-texture-hd","polo-noir-2","polo-noir-1"], tag:"Best-seller"},
+  {id:9, name:"Polo Blanc Col Mao", cat:"Polos & T-shirts", price:9000, sizes:["L"], imgs:["polo-blanc-mao-hd","polo-blanc-mao"]},
+  {id:10,name:"T-shirt Noir Col V Boutonné", cat:"Polos & T-shirts", price:9000, sizes:["L"], imgs:["tshirt-noir-col-v-hd","tshirt-noir-col-v"]},
+  {id:11,name:"T-shirt Gris Col Tunisien", cat:"Polos & T-shirts", price:9000, sizes:["L"], imgs:["tshirt-gris-tunisien-hd","tshirt-gris-tunisien"]},
+  {id:12,name:"T-shirt Noir Imprimé", cat:"Polos & T-shirts", price:8000, sizes:["M"], imgs:["tshirt-noir-imprime-hd","tshirt-noir-imprime"]},
   {id:13,name:"T-shirt Noir Camouflage", cat:"Polos & T-shirts", price:8000, sizes:SZ, imgs:["tshirt-noir-camo"]},
+  {id:191,name:"T-shirt Manches Longues Col Tunisien Anthracite", cat:"Polos & T-shirts", price:12000, sizes:["M","XL"], tag:"Nouveau", imgs:["tshirt-ml-henley-anthracite-hd","tshirt-ml-henley-anthracite-2-hd"]},
+  {id:192,name:"T-shirt Manches Longues Côtelé Kaki", cat:"Polos & T-shirts", price:12000, sizes:["M","XL"], tag:"Nouveau", imgs:["tshirt-ml-cotele-kaki-hd"]},
+  {id:193,name:"T-shirt Raglan Bicolore", cat:"Polos & T-shirts", price:9000, sizes:["M"], tag:"Nouveau", variants:[
+      {color:"Gris & noir", hex:"#5a5a5c", imgs:["tshirt-raglan-gris-noir-hd","tshirt-raglan-gris-noir-2-hd"]},
+      {color:"Écru & bleu", hex:"#2f4a7a", imgs:["tshirt-raglan-ecru-bleu-hd","tshirt-raglan-ecru-bleu-2-hd"]}]},
+  {id:194,name:"T-shirt Noir Surpiqûres Contrastées", cat:"Polos & T-shirts", price:10000, sizes:["M"], tag:"Nouveau", imgs:["tshirt-noir-surpiqures-hd"]},
+  {id:195,name:"T-shirt Noir Jacquard Texturé", cat:"Polos & T-shirts", price:9000, sizes:["L"], tag:"Nouveau", imgs:["tshirt-noir-jacquard-hd"]},
+  {id:196,name:"T-shirt Noir Uni Manches Raglan", cat:"Polos & T-shirts", price:9000, sizes:["M"], tag:"Nouveau", imgs:["tshirt-noir-uni-raglan-hd"]},
+  {id:197,name:"T-shirt Blanc Blason Brodé", cat:"Polos & T-shirts", price:8000, sizes:["XXL"], tag:"Nouveau", imgs:["tshirt-blanc-blason-hd"]},
+  {id:198,name:"T-shirt Monogramme Brodé", cat:"Polos & T-shirts", price:8000, sizes:["M","L"], tag:"Nouveau", variants:[
+      {color:"Blanc", hex:"#f6f6f4", sizes:["M"], imgs:["tshirt-blanc-monogramme-hd"]},
+      {color:"Noir", hex:"#1f1f22", sizes:["L"], imgs:["tshirt-noir-monogramme-hd"]}]},
   {id:140,name:"Polo Col à Pressions", cat:"Polos & T-shirts", price:null, sizes:SZ, tag:"9 couleurs", variants:[
       {color:"Bleu jean", hex:"#5f7fb0", imgs:["polo-pression-bleu"]},
       {color:"Gris bleu", hex:"#7d8597", imgs:["polo-pression-grisbleu"]},
@@ -334,6 +348,13 @@ const PRODUCTS = [
       {color:"Rose poudré", hex:"#d9b0bd", imgs:["polo-pression-rose-2","polo-pression-rose-1"]},
       {color:"Vieux rose", hex:"#c97a72", imgs:["polo-pression-saumon"]}]},
   /* ---- Pantalons & Jeans ---- */
+  {id:190,name:"Pantalon Chino Coton", cat:"Pantalons & Jeans", price:15000, sizes:["32","36","38","40","42"], tag:"Nouveau", variants:[
+      {color:"Vert olive", hex:"#5b5e3f", sizes:["36","42"], imgs:["pantalon-chino-olive-hd","pantalon-chino-lot-hd"]},
+      {color:"Marron chocolat", hex:"#4a3a2c", sizes:["36"], imgs:["pantalon-chino-lot-hd"]},
+      {color:"Bleu marine", hex:"#1f2a44", sizes:["32"], imgs:["pantalon-chino-lot-hd"]},
+      {color:"Bordeaux", hex:"#5c1f2a", sizes:["32"], imgs:["pantalon-chino-lot-hd"]},
+      {color:"Gris clair", hex:"#b9b4aa", sizes:["40"], imgs:["pantalon-chino-lot-hd"]},
+      {color:"Noir", hex:"#1f1f22", sizes:["38"], imgs:["pantalon-chino-lot-hd"]}]},
   {id:141,name:"Jean Droit Brut Foncé", cat:"Pantalons & Jeans", price:null, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["jean-brut"]},
   {id:142,name:"Jean Droit Bleu Délavé", cat:"Pantalons & Jeans", price:null, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["jean-delave"]},
   {id:143,name:"Pantalon de Ville Bleu Marine", cat:"Pantalons & Jeans", price:null, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["pantalon-ville-marine"]},
@@ -356,8 +377,8 @@ const PRODUCTS = [
   {id:30,name:"Montre Fine Ronde Dorée", cat:"Montres", price:null, sizes:U, imgs:["m-fine-doree"]},
   {id:31,name:"Montre Noire Cadran Pailleté", cat:"Montres", price:null, sizes:U, imgs:["m-noire-paillettes"]},
   /* ---- Robes femme ---- */
-  {id:50,name:"Robe Blanche Texturée Évasée", cat:"Robes", price:null, sizes:["S","M","L","XL"], tag:"Nouveau", imgs:["robe-blanche-texturee"]},
-  {id:51,name:"Robe Longue Asymétrique Beige & Noir", cat:"Robes", price:null, sizes:["S","M","L","XL"], tag:"Nouveau", imgs:["robe-beige-asymetrique"]},
+  {id:50,name:"Robe Blanche Texturée Évasée", cat:"Robes", price:35000, sizes:["S","M","L","XL","XXL"], tag:"Nouveau", imgs:["robe-blanche-texturee-hd","robe-blanche-texturee"]},
+  {id:51,name:"Robe Longue Asymétrique Beige & Noir", cat:"Robes", price:30000, sizes:["S","M","L","XL","XXL"], tag:"Nouveau", imgs:["robe-beige-asymetrique-mode-hd","robe-beige-asymetrique-detouree","robe-beige-asymetrique-portee","robe-beige-asymetrique"]},
   /* ---- Chaussures femme ---- */
   {id:60,name:"Ballerine Résille à Boucle", cat:"Chaussures femme", price:null, sizes:["À préciser"], tag:"Nouveau", variants:[
       {color:"Bordeaux", hex:"#7b1e2b", imgs:["f-resille-boucle-bordeaux"]}]},
@@ -457,6 +478,7 @@ try { cart = JSON.parse(localStorage.getItem("kala_cart2")||"[]"); } catch(e){}
 const save = () => { try{ localStorage.setItem("kala_cart2", JSON.stringify(cart)); }catch(e){} };
 const chosen = {}, colorSel = {}, imgIdx = {};
 let filter = "Tout";
+const sizesOf = p => { if(p.variants){ const v=p.variants.find(v=>v.color===(colorSel[p.id]||p.variants[0].color)); if(v&&v.sizes) return v.sizes; } return p.sizes; };
 const imgsOf = (p, color) => p.variants ? p.variants.find(v=>v.color===(color||colorSel[p.id]||p.variants[0].color)).imgs : p.imgs;
 const src = n => "img/" + n + ".jpg";
 const big = n => "img/" + n + ".jpg";
@@ -482,7 +504,7 @@ function renderGrid(){
         <h3>${p.name}</h3>
         <div class="price ${p.price?"":"ask"}">${priceTxt(p)}</div>
         ${p.variants?`<div class="colors">${p.variants.map(v=>`<button title="${v.color}" class="${(colorSel[p.id]||p.variants[0].color)===v.color?"on":""}" style="background:${v.hex}" onclick="pickColor(${p.id},'${v.color}')"></button>`).join("")}<span>${colorSel[p.id]||p.variants[0].color}</span></div>`:""}
-        ${p.sizes.length===1?(/^\d+$/.test(p.sizes[0])?`<div class="one-size">Pointure ${p.sizes[0]}</div>`:""):`<div class="sizes">${p.sizes.map(s=>`<button class="${chosen[p.id]===s?"on":""}" onclick="pickSize(${p.id},'${s}')">${s}</button>`).join("")}</div>`}
+        ${(sz=>sz.length===1?(sz[0]==="Unique"?"":`<div class="one-size">${/^\d+$/.test(sz[0])?(p.cat==="Pantalons & Jeans"?"Taille":"Pointure")+" "+sz[0]:sz[0]==="Standard"?"Taille standard":"Taille "+sz[0]}</div>`):`<div class="sizes">${sz.map(s=>`<button class="${chosen[p.id]===s?"on":""}" onclick="pickSize(${p.id},'${s}')">${s}</button>`).join("")}</div>`)(sizesOf(p))}
         ${stockHtml(p)}
         ${stockOf(p)===0?`<button class="add" disabled>Épuisé</button>`:`<button class="add" id="add${p.id}" onclick="addToCart(${p.id})">Ajouter au panier</button>`}
       </div></article>`;
@@ -504,7 +526,7 @@ function stockHtml(p){
   return `<div class="stock">✓ ${s} en stock</div>`;
 }
 function inCart(id,color){ return cart.filter(l=>l.id===id && (l.color||null)===(color||null)).reduce((a,l)=>a+l.qty,0); }
-const sizeTxt=sz=>sz==="Unique"?"":sz==="Taille à préciser"?"taille à préciser":sz==="À préciser"?"pointure à préciser":/^\d+$/.test(sz)?"pointure "+sz:"taille "+sz;
+const sizeTxt=(sz,p)=>p&&p.cat==="Pantalons & Jeans"&&/^\d+$/.test(sz)?"taille "+sz:sz==="Unique"?"":sz==="Taille à préciser"?"taille à préciser":sz==="À préciser"?"pointure à préciser":/^\d+$/.test(sz)?"pointure "+sz:"taille "+sz;
 let query="";
 const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function matches(p){
@@ -541,12 +563,12 @@ function pickProduct(id){
 }
 function showHow(){ document.querySelector(".how2").scrollIntoView({behavior:"smooth"}); }
 function pickSize(id,s){ chosen[id]=s; renderGrid(); }
-function pickColor(id,c){ colorSel[id]=c; imgIdx[id]=0; renderGrid(); }
+function pickColor(id,c){ colorSel[id]=c; imgIdx[id]=0; const p=PRODUCTS.find(x=>x.id===id); if(chosen[id] && !sizesOf(p).includes(chosen[id])) delete chosen[id]; renderGrid(); }
 function nextImg(id){ imgIdx[id]=(imgIdx[id]||0)+1; renderGrid(); }
 
 function addToCart(id){
   const p = PRODUCTS.find(x=>x.id===id);
-  const size = chosen[id] || (p.sizes.length===1 ? p.sizes[0] : null);
+  const szs = sizesOf(p); const size = (chosen[id] && szs.includes(chosen[id])) ? chosen[id] : (szs.length===1 ? szs[0] : null);
   if(!size){ toast("Choisissez d'abord une taille 📏"); return; }
   const color = p.variants ? (colorSel[id]||p.variants[0].color) : null;
   const st = stockOf(p,color);
@@ -584,7 +606,7 @@ function renderCart(){
   }
   body.innerHTML = cart.map((l,i)=>{ const p=PRODUCTS.find(x=>x.id===l.id); return `
     <div class="line"><div class="thumb"><img src="${src(imgsOf(p,l.color)[0])}" alt=""></div>
-      <div class="info"><strong>${p.name}</strong>${(t=>t?t+"<br>":"")([l.color, (t=>t?t[0].toUpperCase()+t.slice(1):"")(sizeTxt(l.size))].filter(Boolean).join(" • "))}${priceTxt(p)}
+      <div class="info"><strong>${p.name}</strong>${(t=>t?t+"<br>":"")([l.color, (t=>t?t[0].toUpperCase()+t.slice(1):"")(sizeTxt(l.size,p))].filter(Boolean).join(" • "))}${priceTxt(p)}
         <div class="qty"><button onclick="changeQty(${i},-1)">−</button>${l.qty}<button onclick="changeQty(${i},1)">+</button></div>
       </div><div style="font-weight:600;font-size:14px">${p.price?fcfa(p.price*l.qty):"—"}</div></div>`; }).join("") + `
     <form onsubmit="event.preventDefault()" autocomplete="on">
@@ -603,7 +625,7 @@ function renderCart(){
 function renderTotals(){
   if(!cart.length) return;
   const st=subtotal(), fee=deliveryFee(), total=st+fee;
-  const lines = cart.map(l=>{ const p=PRODUCTS.find(x=>x.id===l.id); return `• ${l.qty} × ${p.name}${(t=>t?" ("+t+")":"")([l.color, sizeTxt(l.size)].filter(Boolean).join(", "))} — ${p.price?fcfa(p.price*l.qty):"prix à confirmer"}`; }).join("\n");
+  const lines = cart.map(l=>{ const p=PRODUCTS.find(x=>x.id===l.id); return `• ${l.qty} × ${p.name}${(t=>t?" ("+t+")":"")([l.color, sizeTxt(l.size,p)].filter(Boolean).join(", "))} — ${p.price?fcfa(p.price*l.qty):"prix à confirmer"}`; }).join("\n");
   const msg = `Bonjour ${SHOP.name},\nJe souhaite passer commande :\n*Commande n° ${getNum()}*\n\n${lines}\n\nSous-total : ${fcfa(st)}\nLivraison (${order.city}) : ${fee?fcfa(fee):"Offerte"}\n*TOTAL : ${fcfa(total)}*${hasAsk()?" + articles à prix à confirmer":""}\n\n*Nom :* ${order.name}\n*Téléphone :* ${order.phone}\n*Adresse :* ${order.area}, ${order.city}\n*Paiement :* ${order.pay}${order.note?`\n*Remarque :* ${order.note}`:""}\n\nMerci !`;
   const url = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`;
   const hint = SHOP.freeDeliveryFrom && st<SHOP.freeDeliveryFrom ? `<div style="color:var(--green);font-size:13px">Plus que ${fcfa(SHOP.freeDeliveryFrom-st)} pour la livraison offerte 🎁</div>` : "";
@@ -642,7 +664,7 @@ function getNum(){
 }
 function loadHist(){ try{ return JSON.parse(localStorage.getItem("agal_orders")||"[]"); }catch(e){ return []; } }
 function saveHist(h){ try{ localStorage.setItem("agal_orders",JSON.stringify(h.slice(0,30))); }catch(e){} }
-function itemLabel(l){ const p=PRODUCTS.find(x=>x.id===l.id); if(!p) return "Article retiré"; const t=[l.color, sizeTxt(l.size)].filter(Boolean).join(", "); return `${l.qty} × ${p.name}${t?" ("+t+")":""}`; }
+function itemLabel(l){ const p=PRODUCTS.find(x=>x.id===l.id); if(!p) return "Article retiré"; const t=[l.color, sizeTxt(l.size,p)].filter(Boolean).join(", "); return `${l.qty} × ${p.name}${t?" ("+t+")":""}`; }
 function recordOrder(){
   const st=subtotal(), fee=deliveryFee(), num=getNum();
   const rec={num, date:new Date().toISOString(), items:cart.map(l=>({...l})), subtotal:st, fee, total:st+fee, ask:hasAsk(), pay:order.pay, city:order.city};
