@@ -275,9 +275,8 @@ input.bad{border-color:var(--terra);box-shadow:0 0 0 3px rgba(196,81,43,.2)}
    ===================================================================== */
 const SHOP = {
   name: "AGAL",
-  whatsapp: "237699884558",          // numéro WhatsApp qui reçoit les commandes
-  displayPhone: "+237 6 99 88 45 58",
-  phone2: "237677664338", displayPhone2: "+237 6 77 66 43 38",
+  whatsapp: "237696860250",          // numéro WhatsApp qui reçoit les commandes
+  displayPhone: "+237 6 96 86 02 50",
   delivery: {                         // frais de livraison en FCFA
     "Douala": 1500,
     "Yaoundé": 2000,
@@ -703,7 +702,7 @@ function reorder(i){
 function clearHist(){ saveHist([]); renderHist(); }
 function toast(t,ms){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),ms||1800); }
 
-document.getElementById("footer").innerHTML = `© ${new Date().getFullYear()} ${SHOP.name} • WhatsApp : <a href="https://wa.me/${SHOP.whatsapp}" target="_blank">${SHOP.displayPhone}</a> • <a href="https://wa.me/${SHOP.phone2}" target="_blank">${SHOP.displayPhone2}</a>`;
+document.getElementById("footer").innerHTML = `© ${new Date().getFullYear()} ${SHOP.name} • WhatsApp : <a href="https://wa.me/${SHOP.whatsapp}" target="_blank">${SHOP.displayPhone}</a>`;
 document.title = SHOP.name + " — Boutique en ligne";
 document.getElementById("logo").innerHTML = SHOP.name + "<span>.</span>";
 renderFilters(); renderGrid(); updateBadge();
