@@ -43,6 +43,8 @@ header .wrap.tools{position:relative}
 .sugg .ct{color:var(--muted);font-size:13px}
 .sugg .emo{width:42px;height:42px;border-radius:8px;background:var(--sand);display:grid;place-items:center;font-size:20px;flex:none}
 .card.flash{box-shadow:0 0 0 3px var(--gold)}
+.vidbadge{position:absolute;left:10px;bottom:10px;background:rgba(20,17,15,.82);color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:20px;cursor:pointer}
+#zoom .zi video{max-width:100%;max-height:100%;display:none;background:#000}
 .zoomhint{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.85);color:#1d1a16;display:grid;place-items:center;font-size:16px}
 .pics{cursor:pointer}
 #zoom{position:fixed;inset:0;z-index:200;background:#14110f;display:none;flex-direction:column;color:#fff;touch-action:pan-y}
@@ -263,7 +265,7 @@ input.bad{border-color:var(--terra);box-shadow:0 0 0 3px rgba(196,81,43,.2)}
 </aside>
 <div id="zoom" aria-modal="true" role="dialog">
   <div class="zt"><b id="zc"></b><button class="zx" onclick="closeZoom()" aria-label="Fermer">×</button></div>
-  <div class="zi" id="zimgbox"><button class="za l" onclick="zStep(-1)" aria-label="Précédente">‹</button><img id="zimg" alt=""><button class="za r" onclick="zStep(1)" aria-label="Suivante">›</button></div>
+  <div class="zi" id="zimgbox"><button class="za l" onclick="zStep(-1)" aria-label="Précédente">‹</button><img id="zimg" alt=""><video id="zvid" controls playsinline loop preload="none"></video><button class="za r" onclick="zStep(1)" aria-label="Suivante">›</button></div>
   <div class="zd" id="zdots"></div>
   <div class="zb"><h4 id="zn"></h4><div class="zp" id="zpr"></div><button class="add" onclick="zAdd()">Ajouter au panier</button></div>
 </div>
@@ -336,6 +338,37 @@ const PRODUCTS = [
   {id:198,name:"T-shirt Monogramme Brodé", cat:"Polos & T-shirts", price:8000, sizes:["M","L"], tag:"Nouveau", variants:[
       {color:"Blanc", hex:"#f6f6f4", sizes:["M"], imgs:["tshirt-blanc-monogramme-hd"]},
       {color:"Noir", hex:"#1f1f22", sizes:["L"], imgs:["tshirt-noir-monogramme-hd"]}]},
+  {id:200,name:"Coque Magnétique Cuir avec Support — Galaxy Ultra", cat:"Accessoires", price:20000, sizes:["S23 Ultra","S25 Ultra","S26 Ultra"], tag:"Nouveau", video:"coque-s23-gris", variants:[
+      {color:"Gris", hex:"#8a8c8f", sizes:["S23 Ultra","S25 Ultra","S26 Ultra"], imgs:["coque-s23-gris-1-hd","coque-s23-gris-2-hd","coque-s23-gris-3-hd","coque-s23-gris-4-hd"]},
+      {color:"Orange", hex:"#d9772f", sizes:["S23 Ultra"], video:null, imgs:["coque-support-orange-hd"]},
+      {color:"Noir", hex:"#1f1f22", sizes:["S25 Ultra"], video:null, imgs:["coque-support-noir-face-hd","coque-support-noir-hd"]}]},
+  {id:201,name:"Coque Magnétique Effet Carbone Noire — Galaxy Ultra", cat:"Accessoires", price:15000, sizes:["S24 Ultra","S25 Ultra","S26 Ultra"], tag:"Nouveau", video:"coque-carbone", imgs:["coque-carbone-1-hd","coque-carbone-2-hd","coque-carbone-3-hd","coque-carbone-4-hd"]},
+  {id:202,name:"Coque Magnétique Carbone Bleu & Rouge — Galaxy Ultra", cat:"Accessoires", price:15000, sizes:["S23 Ultra","S24 Ultra","S25 Ultra"], tag:"Nouveau", video:"coque-carbone-bleu", imgs:["coque-carbone-bleu-1-hd","coque-carbone-bleu-2-hd","coque-carbone-bleu-3-hd","coque-carbone-bleu-4-hd"]},
+  {id:203,name:"Coque Cuir Noir Porte-cartes — Galaxy Ultra", cat:"Accessoires", price:20000, sizes:["S23 Ultra","S24 Ultra"], tag:"Nouveau", video:"coque-cuir-porte-cartes", imgs:["coque-cuir-porte-cartes-1-hd","coque-cuir-porte-cartes-2-hd","coque-cuir-porte-cartes-3-hd","coque-cuir-porte-cartes-4-hd"]},
+  {id:204,name:"Coque Magnétique Strass Rouge — Galaxy Ultra", cat:"Accessoires", price:15000, sizes:["S24 Ultra","S26 Ultra"], tag:"Nouveau", imgs:["coque-strass-rouge-hd"]},
+  {id:205,name:"Coque Texturée Anneau Support — Galaxy Ultra", cat:"Accessoires", price:15000, sizes:["S23 Ultra","S25 Ultra"], tag:"Nouveau", variants:[
+      {color:"Gris anthracite", hex:"#3c3f45", sizes:["S23 Ultra"], imgs:["coque-anneau-gris-face-hd","coque-anneau-gris-hd"]},
+      {color:"Bleu marine", hex:"#2b3a5c", sizes:["S25 Ultra"], imgs:["coque-anneau-bleu-marine-hd"]}]},
+  {id:206,name:"Coque Carbone Mosaïque & Protection Écran — Galaxy Z Fold8 Ultra", cat:"Accessoires", price:15000, sizes:["Z Fold8 Ultra"], tag:"Nouveau", variants:[
+      {color:"Multicolore", hex:"#8a2f2f", imgs:["coque-fold-carbone-mosaique-hd"]},
+      {color:"Gris & vert d’eau", hex:"#3e6b66", imgs:["coque-fold8-carbone-gris-vert-face-hd","coque-fold8-carbone-gris-vert-hd"]}]},
+  {id:207,name:"Coque Carbone Dégradé Bordeaux & Or — Galaxy Z Fold7", cat:"Accessoires", price:15000, sizes:["Z Fold7"], tag:"Nouveau", imgs:["coque-fold-carbone-degrade-hd"]},
+  {id:208,name:"Coque Cuir Noir Anneau Rotatif — Galaxy S25 Ultra", cat:"Accessoires", price:20000, sizes:["S25 Ultra"], tag:"Nouveau", imgs:["coque-cuir-anneau-noir-3d-hd","coque-cuir-anneau-noir-hd","coque-cuir-anneau-noir-2-hd"]},
+  {id:209,name:"Coque Cuir Noir Portefeuille Magnétique — Galaxy S25 Ultra", cat:"Accessoires", price:20000, sizes:["S25 Ultra"], tag:"Nouveau", imgs:["coque-cuir-portefeuille-s25-face-hd","coque-cuir-portefeuille-s25-hd"]},
+  {id:210,name:"Coque Magnétique Argent avec Support & Protection Écran — Galaxy Z Fold8 Ultra", cat:"Accessoires", price:15000, sizes:["Z Fold8 Ultra"], tag:"Nouveau", imgs:["coque-fold8-argent-face-hd","coque-fold8-argent-hd"]},
+  {id:211,name:"Coque Cuir Marron Porte-carte & Protection Écran — Galaxy Z Fold7", cat:"Accessoires", price:20000, sizes:["Z Fold7"], tag:"Nouveau", imgs:["coque-fold7-cuir-marron-face-hd","coque-fold7-cuir-marron-hd"]},
+  {id:212,name:"Coque Cuivre avec Logement Stylet & Protection Écran — Galaxy Z Fold4", cat:"Accessoires", price:15000, sizes:["Z Fold4"], tag:"Nouveau", imgs:["coque-fold-cuivre-stylet-face-hd","coque-fold-cuivre-stylet-hd"]},
+  {id:213,name:"Coque Cuir Beige & Argent avec Logement Stylet — Galaxy Z Fold4", cat:"Accessoires", price:20000, sizes:["Z Fold4"], tag:"Nouveau", imgs:["coque-fold4-cuir-beige-face-hd","coque-fold4-cuir-beige-hd"]},
+  {id:214,name:"Coque Magnétique Violet Prune & Protection Écran — Galaxy Z Fold Ultra", cat:"Accessoires", price:15000, sizes:["Z Fold7 Ultra","Z Fold8 Ultra"], tag:"Nouveau", imgs:["coque-fold7u-violet-face-hd","coque-fold7u-violet-hd"]},
+  {id:215,name:"Étui à Rabat Simili-cuir & Argent — Galaxy Z Fold7", cat:"Accessoires", price:20000, sizes:["Z Fold7"], tag:"Nouveau", variants:[
+      {color:"Rose poudré", hex:"#e8b9bd", imgs:["coque-fold7-rose-rabat-face-hd","coque-fold7-rose-rabat-hd"]},
+      {color:"Bleu ciel", hex:"#a9c7e6", imgs:["coque-fold7-bleu-rabat-face-hd","coque-fold7-bleu-rabat-hd"]}]},
+  {id:216,name:"Coque Carbone Noir Anneau Magnétique — Galaxy Z Fold7", cat:"Accessoires", price:15000, sizes:["Z Fold7"], tag:"Nouveau", imgs:["coque-fold7-carbone-anneau-face-hd","coque-fold7-carbone-anneau-hd"]},
+  {id:217,name:"Coque Cuir Vert Sapin avec Logement Stylet & Protection Écran — Galaxy Z Fold7", cat:"Accessoires", price:20000, sizes:["Z Fold7"], tag:"Nouveau", imgs:["coque-fold7-cuir-vert-stylet-face-hd","coque-fold7-cuir-vert-stylet-hd"]},
+  {id:218,name:"Coque Noir Mat Anneau Support & Protection Écran — Galaxy Z Fold7", cat:"Accessoires", price:15000, sizes:["Z Fold7"], tag:"Nouveau", imgs:["coque-fold7-noir-mat-anneau-face-hd","coque-fold7-noir-mat-anneau-hd"]},
+  {id:219,name:"Coque Cuir Marron avec Dragonne — Galaxy S26 Ultra", cat:"Accessoires", price:20000, sizes:["S26 Ultra"], tag:"Nouveau", imgs:["coque-s26-cuir-marron-dragonne-face-hd","coque-s26-cuir-marron-dragonne-hd"]},
+  {id:220,name:"Coque Cuir Grainé Noir Anneau & Dragonne — Galaxy S25 Ultra", cat:"Accessoires", price:20000, sizes:["S25 Ultra"], tag:"Nouveau", video:"coque-s25-cuir-graine", imgs:["coque-s25-cuir-graine-1-hd","coque-s25-cuir-graine-2-hd","coque-s25-cuir-graine-3-hd","coque-s25-cuir-graine-4-hd"]},
+  {id:221,name:"Coque Transparente Magnétique — Galaxy S23 Ultra", cat:"Accessoires", price:15000, sizes:["S23 Ultra"], tag:"Nouveau", imgs:["coque-s23-transparente-face-hd","coque-s23-transparente-hd"]},
   {id:140,name:"Polo Col à Pressions", cat:"Polos & T-shirts", price:null, sizes:SZ, tag:"9 couleurs", variants:[
       {color:"Bleu jean", hex:"#5f7fb0", imgs:["polo-pression-bleu"]},
       {color:"Gris bleu", hex:"#7d8597", imgs:["polo-pression-grisbleu"]},
@@ -477,6 +510,7 @@ try { cart = JSON.parse(localStorage.getItem("kala_cart2")||"[]"); } catch(e){}
 const save = () => { try{ localStorage.setItem("kala_cart2", JSON.stringify(cart)); }catch(e){} };
 const chosen = {}, colorSel = {}, imgIdx = {};
 let filter = "Tout";
+const videoOf = p => { if(p.variants){ const v=p.variants.find(v=>v.color===(colorSel[p.id]||p.variants[0].color)); if(v&&("video" in v)) return v.video; } return p.video||null; };
 const sizesOf = p => { if(p.variants){ const v=p.variants.find(v=>v.color===(colorSel[p.id]||p.variants[0].color)); if(v&&v.sizes) return v.sizes; } return p.sizes; };
 const imgsOf = (p, color) => p.variants ? p.variants.find(v=>v.color===(color||colorSel[p.id]||p.variants[0].color)).imgs : p.imgs;
 const src = n => "img/" + n + ".jpg";
@@ -498,12 +532,12 @@ function renderGrid(){
     const ims = imgsOf(p), i = (imgIdx[p.id]||0) % ims.length;
     return `<article class="card" id="p${p.id}">
       <div class="img" onclick="openZoom(${p.id})"><img src="${src(ims[i])}" alt="${p.name}" loading="lazy"${GROUP.includes(ims[i])?' class="fit"':''}>
-        ${p.tag?`<span class="tag">${p.tag}</span>`:""}<span class="zoomhint">⤢</span>${ims.length>1?`<span class="pics" onclick="event.stopPropagation();nextImg(${p.id})">${i+1}/${ims.length} ›</span>`:""}</div>
+        ${p.tag?`<span class="tag">${p.tag}</span>`:""}<span class="zoomhint">⤢</span>${videoOf(p)?`<span class="vidbadge" onclick="event.stopPropagation();openZoom(${p.id},true)">▶ Vidéo</span>`:""}${ims.length>1?`<span class="pics" onclick="event.stopPropagation();nextImg(${p.id})">${i+1}/${ims.length} ›</span>`:""}</div>
       <div class="body">
         <h3>${p.name}</h3>
         <div class="price ${p.price?"":"ask"}">${priceTxt(p)}</div>
         ${p.variants?`<div class="colors">${p.variants.map(v=>`<button title="${v.color}" class="${(colorSel[p.id]||p.variants[0].color)===v.color?"on":""}" style="background:${v.hex}" onclick="pickColor(${p.id},'${v.color}')"></button>`).join("")}<span>${colorSel[p.id]||p.variants[0].color}</span></div>`:""}
-        ${(sz=>sz.length===1?(sz[0]==="Unique"?"":`<div class="one-size">${/^\d+$/.test(sz[0])?(p.cat==="Pantalons & Jeans"?"Taille":"Pointure")+" "+sz[0]:sz[0]==="Standard"?"Taille standard":"Taille "+sz[0]}</div>`):`<div class="sizes">${sz.map(s=>`<button class="${chosen[p.id]===s?"on":""}" onclick="pickSize(${p.id},'${s}')">${s}</button>`).join("")}</div>`)(sizesOf(p))}
+        ${(sz=>sz.length===1?(sz[0]==="Unique"?"":`<div class="one-size">${/^\d+$/.test(sz[0])?(p.cat==="Pantalons & Jeans"?"Taille":"Pointure")+" "+sz[0]:sz[0]==="Standard"?"Taille standard":(p.cat==="Accessoires"?"Modèle ":"Taille ")+sz[0]}</div>`):`<div class="sizes">${sz.map(s=>`<button class="${chosen[p.id]===s?"on":""}" onclick="pickSize(${p.id},'${s}')">${s}</button>`).join("")}</div>`)(sizesOf(p))}
         ${stockHtml(p)}
         ${stockOf(p)===0?`<button class="add" disabled>Épuisé</button>`:`<button class="add" id="add${p.id}" onclick="addToCart(${p.id})">Ajouter au panier</button>`}
       </div></article>`;
@@ -538,7 +572,7 @@ function doSearch(v){
   if(v){ filter="Tout"; renderFilters(); }
   renderGrid(); renderSugg(); document.getElementById("sugg").classList.add("open");
 }
-const CAT_EMO={"Chaussures femme":"👠","Chaussures homme":"👟","Enfants":"🧒","Vestes":"🧥","Chemises":"👔","Polos & T-shirts":"👕","Montres":"⌚","Robes":"👗","Pantalons & Jeans":"👖","Sandales":"🩴"};
+const CAT_EMO={"Chaussures femme":"👠","Chaussures homme":"👟","Enfants":"🧒","Vestes":"🧥","Chemises":"👔","Polos & T-shirts":"👕","Montres":"⌚","Robes":"👗","Pantalons & Jeans":"👖","Accessoires":"📱","Sandales":"🩴"};
 function openSugg(){ renderSugg(); document.getElementById("sugg").classList.add("open"); }
 function closeSugg(){ document.getElementById("sugg").classList.remove("open"); }
 function renderSugg(){
@@ -709,16 +743,19 @@ renderFilters(); renderGrid(); updateBadge();
 
 /* ---- Vue agrandie ---- */
 let zId=null,zI=0,zX=null;
-function zRender(){ const p=PRODUCTS.find(x=>x.id===zId), ims=imgsOf(p); zI=(zI+ims.length)%ims.length;
-  document.getElementById("zimg").src=big(ims[zI]); document.getElementById("zimg").alt=p.name;
+function zSlides(p){ const ims=imgsOf(p); return videoOf(p)? ims.concat(["__video"]) : ims; }
+function zRender(){ const p=PRODUCTS.find(x=>x.id===zId), ims=imgsOf(p), sl=zSlides(p); zI=(zI+sl.length)%sl.length;
+  const img=document.getElementById("zimg"), vid=document.getElementById("zvid");
+  if(sl[zI]==="__video"){ img.style.display="none"; vid.style.display="block"; const vs="img/"+videoOf(p)+".mp4"; if(!vid.src.endsWith(vs)){vid.src=vs; vid.poster=src(ims[0]);} vid.play().catch(()=>{}); }
+  else { vid.pause(); vid.style.display="none"; img.style.display=""; document.getElementById("zimg").src=big(ims[zI]); img.alt=p.name; }
   document.getElementById("zn").textContent=p.name+(p.variants?" — "+(colorSel[p.id]||p.variants[0].color):"");
   document.getElementById("zpr").textContent=priceTxt(p);
-  document.getElementById("zc").textContent=ims.length>1?(zI+1)+" / "+ims.length:"";
-  document.getElementById("zdots").innerHTML=ims.length>1?ims.map((_,k)=>`<i class="${k===zI?"on":""}"></i>`).join(""):"";
-  document.querySelectorAll("#zoom .za").forEach(b=>b.style.display=ims.length>1?"":"none"); }
-function openZoom(id){ zId=id; zI=imgIdx[id]||0; zRender(); document.getElementById("zoom").classList.add("on"); document.body.style.overflow="hidden";
+  document.getElementById("zc").textContent=sl.length>1?(sl[zI]==="__video"?"▶ Vidéo":(zI+1)+" / "+ims.length):"";
+  document.getElementById("zdots").innerHTML=sl.length>1?sl.map((x,k)=>`<i class="${k===zI?"on":""}"></i>`).join(""):"";
+  document.querySelectorAll("#zoom .za").forEach(b=>b.style.display=sl.length>1?"":"none"); }
+function openZoom(id,v){ zId=id; const p0=PRODUCTS.find(x=>x.id===id); zI=v?imgsOf(p0).length:(imgIdx[id]||0); zRender(); document.getElementById("zoom").classList.add("on"); document.body.style.overflow="hidden";
   try{history.pushState({zoom:1},"")}catch(e){} }
-function hideZoom(){ document.getElementById("zoom").classList.remove("on"); document.body.style.overflow=""; if(zId!==null){imgIdx[zId]=zI; renderGrid();} zId=null; }
+function hideZoom(){ const vv=document.getElementById("zvid"); vv.pause(); document.getElementById("zoom").classList.remove("on"); if(zId!==null&&zI>=imgsOf(PRODUCTS.find(x=>x.id===zId)).length) zI=0; document.body.style.overflow=""; if(zId!==null){imgIdx[zId]=zI; renderGrid();} zId=null; }
 function closeZoom(){ if(history.state&&history.state.zoom){history.back()} else hideZoom(); }
 window.addEventListener("popstate",()=>{ if(zId!==null) hideZoom(); });
 function zStep(d){ zI+=d; zRender(); }
