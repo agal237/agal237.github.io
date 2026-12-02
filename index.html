@@ -491,16 +491,16 @@ const PRODUCTS = [
       {color:"Jaune tournesol", hex:"#f2d34f", imgs:["e-robe-coton-jaune"]},
       {color:"Vert menthe", hex:"#cdeee0", imgs:["e-robe-coton-menthe-gen","e-robe-coton-menthe-plie-gen","e-robe-coton-menthe"]},
       {color:"Rose & pêche", hex:"#f6d5d5", imgs:["e-robe-coton-rose-orangee-gen","e-robe-coton-rose-orangee-plie-gen","e-robe-coton-rose-orangee"]}]},
-  {id:176,name:"Robe Fille Satin Fleurie à Grand Nœud", cat:"Enfants", price:25000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-satin-noeud-1","e-robe-satin-noeud-2"]},
-  {id:177,name:"Robe Fille Organza Fleurie Col Blanc", cat:"Enfants", price:25000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-organza-1","e-robe-organza-2"]},
-  {id:178,name:"Robe Fille Tulle Roses & Ceinture Perles", cat:"Enfants", price:25000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-tulle-roses-2","e-robe-tulle-roses-1","e-robe-tulle-roses-3"]},
-  {id:179,name:"Robe Fille Tulle Blanche Ceinture de Roses", cat:"Enfants", price:15000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-tulle-blanche-roses-2","e-robe-tulle-blanche-roses-1"]},
-  {id:180,name:"Robe Fille Organza Orchidées & Rose", cat:"Enfants", price:25000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-orchidees-2","e-robe-orchidees-1"]},
+  {id:176,name:"Robe Fille Satin Fleurie à Grand Nœud", cat:"Enfants", price:25000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-satin-noeud-gen","e-robe-satin-noeud-plie-gen","e-robe-satin-noeud-1","e-robe-satin-noeud-2"]},
+  {id:177,name:"Robe Fille Organza Fleurie Col Blanc", cat:"Enfants", price:25000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-organza-gen","e-robe-organza-plie-gen","e-robe-organza-1","e-robe-organza-2"]},
+  {id:178,name:"Robe Fille Tulle Roses & Ceinture Perles", cat:"Enfants", price:25000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-tulle-roses-gen","e-robe-tulle-roses-plie-gen","e-robe-tulle-roses-2","e-robe-tulle-roses-1","e-robe-tulle-roses-3"]},
+  {id:179,name:"Robe Fille Tulle Blanche Ceinture de Roses", cat:"Enfants", price:15000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-tulle-blanche-roses-gen","e-robe-tulle-blanche-roses-plie-gen","e-robe-tulle-blanche-roses-2","e-robe-tulle-blanche-roses-1"]},
+  {id:180,name:"Robe Fille Organza Orchidées & Rose", cat:"Enfants", price:25000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-orchidees-gen","e-robe-orchidees-plie-gen","e-robe-orchidees-2","e-robe-orchidees-1"]},
   {id:181,name:"Robe Fille Blanche Fleurs Brodées", cat:"Enfants", price:15000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-blanche-brodee-gen","e-robe-blanche-brodee-plie-gen","e-robe-blanche-brodee"]},
   {id:182,name:"Robe Fille Marine & Blanc à Nœud", cat:"Enfants", price:12000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-marine-noeud-gen","e-robe-marine-noeud-plie-gen","e-robe-marine-noeud"]},
   {id:183,name:"Robe Fille Rose Bordure Fleurie", cat:"Enfants", price:8000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-rose-bordure-fleurie-gen","e-robe-rose-bordure-fleurie-plie-gen","e-robe-rose-bordure-fleurie"]},
   {id:184,name:"Robe Fille en Jean Brodée", cat:"Enfants", price:10000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-robe-jean-brodee-gen","e-robe-jean-brodee-plie-gen","e-robe-jean-brodee"]},
-  {id:185,name:"Ensemble Fille Chemisier Blanc & Short Jaune", cat:"Enfants", price:10000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-ens-chemisier-short-jaune"]},
+  {id:185,name:"Ensemble Fille Chemisier Blanc & Short Jaune", cat:"Enfants", price:10000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-ens-chemisier-short-jaune-gen","e-ens-chemisier-short-jaune-plie-gen","e-ens-chemisier-short-jaune"]},
   {id:186,name:"Ensemble Garçon Chemise Imprimée & Short Vert", cat:"Enfants", price:13000, sizes:["Taille à préciser"], tag:"Nouveau", imgs:["e-ens-imprime-vert-gen","e-ens-imprime-vert-plie-gen","e-ens-imprime-vert"]},
 ];
 /* ===================================================================== */
@@ -527,7 +527,7 @@ function renderFilters(){
 function setFilter(c){ filter=c; renderFilters(); renderGrid(); }
 
 function renderGrid(){
-  const list = PRODUCTS.filter(p=>(filter==="Tout"||p.cat===filter) && matches(p));
+  const list = PRODUCTS.filter(p=>(filter==="Tout"||p.cat===filter) && matches(p)).sort((a,b)=>(isSold(a)?1:0)-(isSold(b)?1:0));
   if(!list.length){ document.getElementById("count").textContent="0 article"; document.getElementById("grid").innerHTML=`<div class="noresult">Aucun article trouvé pour « ${query.replace(/</g,"&lt;")} ».<br>Écrivez-nous sur WhatsApp, on l'a peut-être en stock !</div>`; return; }
   document.getElementById("count").textContent = list.length + " article" + (list.length>1?"s":"");
   document.getElementById("grid").innerHTML = list.map(p=>{
@@ -539,9 +539,9 @@ function renderGrid(){
         <h3>${p.name}</h3>
         <div class="price ${p.price?"":"ask"}">${priceTxt(p)}</div>
         ${p.variants?`<div class="colors">${p.variants.map(v=>`<button title="${v.color}" class="${(colorSel[p.id]||p.variants[0].color)===v.color?"on":""}" style="background:${v.hex}" onclick="pickColor(${p.id},'${v.color}')"></button>`).join("")}<span>${colorSel[p.id]||p.variants[0].color}</span></div>`:""}
-        ${(sz=>sz.length===1?(sz[0]==="Unique"?"":`<div class="one-size">${/^\d+$/.test(sz[0])?(p.cat==="Pantalons & Jeans"?"Taille":"Pointure")+" "+sz[0]:sz[0]==="Standard"?"Taille standard":(p.cat==="Accessoires"?"Modèle ":"Taille ")+sz[0]}</div>`):`<div class="sizes">${sz.map(s=>`<button class="${chosen[p.id]===s?"on":""}" onclick="pickSize(${p.id},'${s}')">${s}</button>`).join("")}</div>`)(sizesOf(p))}
+        ${(sz=>sz.length===1?(sz[0]==="Unique"?"":`<div class="one-size">${/^\d+$/.test(sz[0])?(p.cat==="Pantalons & Jeans"?"Taille":"Pointure")+" "+sz[0]:sz[0]==="Standard"?"Taille standard":/^(Taille|Pointure|À préciser)/.test(sz[0])?sz[0]:(p.cat==="Accessoires"?"Modèle ":"Taille ")+sz[0]}</div>`):`<div class="sizes">${sz.map(s=>`<button class="${chosen[p.id]===s?"on":""}" onclick="pickSize(${p.id},'${s}')">${s}</button>`).join("")}</div>`)(sizesOf(p))}
         ${stockHtml(p)}
-        ${stockOf(p)===0?`<button class="add" disabled>Épuisé</button>`:`<button class="add" id="add${p.id}" onclick="addToCart(${p.id})">Ajouter au panier</button>`}
+        ${stockOf(p)===0?`<button class="add" disabled>Vendu</button>`:`<button class="add" id="add${p.id}" onclick="addToCart(${p.id})">Ajouter au panier</button>`}
       </div></article>`;
   }).join("");
 }
@@ -555,7 +555,7 @@ function stockOf(p,color){
 function stockHtml(p){
   const s=stockOf(p);
   if(s==null) return "";
-  if(s<=0) return `<div class="stock out">Rupture de stock</div>`;
+  if(s<=0) return `<div class="stock out">Vendu</div>`;
   if(s===1) return `<div class="stock low">🔥 Dernière paire</div>`;
   if(s<=3) return `<div class="stock low">🔥 Plus que ${s} en stock</div>`;
   return `<div class="stock">✓ ${s} en stock</div>`;
@@ -742,6 +742,23 @@ document.getElementById("footer").innerHTML = `© ${new Date().getFullYear()} ${
 document.title = SHOP.name + " — Boutique en ligne";
 document.getElementById("logo").innerHTML = SHOP.name + "<span>.</span>";
 renderFilters(); renderGrid(); updateBadge();
+
+/* ---- Articles vendus : liste dans vendus.txt (un article par ligne, « Nom » ou « Nom - Couleur ») ---- */
+function isSold(p){ return p.variants ? p.variants.every(v=>v.stock===0) : p.stock===0; }
+fetch("vendus.txt?"+Date.now()).then(r=>r.ok?r.text():"").then(t=>{
+  const key=x=>norm(x).replace(/œ/g,"oe").replace(/æ/g,"ae").replace(/[’']/g,"'").replace(/\s+/g," ").trim();
+  let n=0;
+  t.split(/\r?\n/).map(l=>l.replace(/#.*/,"").trim()).filter(Boolean).forEach(l=>{
+    const full=key(l);
+    let p=PRODUCTS.find(x=>key(x.name)===full);
+    if(p){ if(p.variants) p.variants.forEach(v=>v.stock=0); else p.stock=0; n++; return; }
+    const i=l.lastIndexOf(" - "); if(i<0) return;
+    p=PRODUCTS.find(x=>key(x.name)===key(l.slice(0,i)));
+    const v=p&&p.variants&&p.variants.find(v=>key(v.color)===key(l.slice(i+3)));
+    if(v){ v.stock=0; n++; }
+  });
+  if(n){ cart=cart.filter(l=>{const p=PRODUCTS.find(x=>x.id===l.id); return p && stockOf(p,l.color)!==0;}); renderGrid(); updateBadge(); }
+}).catch(()=>{});
 
 /* ---- Vue agrandie ---- */
 let zId=null,zI=0,zX=null;

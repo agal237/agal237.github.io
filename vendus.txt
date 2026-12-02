@@ -1,0 +1,9 @@
+# ARTICLES VENDUS
+# Écrivez un article par ligne, avec son nom exact tel qu'il apparaît sur le site.
+# Pour une seule couleur : Nom - Couleur
+# Pour remettre un article en vente : supprimez sa ligne.
+#
+# Exemples (le # au début désactive la ligne) :
+# Robe Fille Marine & Blanc à Nœud
+# Polo Col à Pressions - Rose
+
